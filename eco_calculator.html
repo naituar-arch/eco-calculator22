@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="kk">
 <head>
-    <title>Эко-Калькулятор + QR</title>
+    <meta charset="UTF-8">
+    <title>Эко-Калькулятор</title>
     <style>
         body { font-family: Arial; text-align: center; padding: 50px; background: #f4f4f4; }
+        #qrcode { margin: 20px auto; }
         #calculator { display: none; max-width: 600px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
         .input-group { margin-bottom: 15px; text-align: left; }
         input { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
@@ -14,8 +16,8 @@
 </head>
 <body>
     <h1>QR арқылы Эко-Калькулятор</h1>
-    <p>QR-кодты басыңыз (немесе сканерленгендей әрекет жасаңыз):</p>
-    <div id="qrcode" style="margin: 20px auto; cursor:pointer;"></div>
+    <p>Телефонмен QR сканерлеңіз, калькулятор ашылады:</p>
+    <div id="qrcode"></div>
 
     <div id="calculator">
         <h2>Эко-Есептеуіш: Мектептегі Үнемдеу</h2>
@@ -41,20 +43,17 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
-        // QR код жасау (офлайн имитация үшін текст)
-        const qr = new QRCode(document.getElementById("qrcode"), {
-            text: "openCalculator",
+        // Сіздің нақты GitHub Pages URL
+        const calculatorURL = "https://naituar-arch.github.io/eco-calculator22/eco_calculator.html";
+
+        // QR код жасау
+        new QRCode(document.getElementById("qrcode"), {
+            text: calculatorURL,
             width: 200,
             height: 200
         });
 
-        // QR-ды басқанда калькулятор ашу
-        document.getElementById("qrcode").addEventListener("click", function() {
-            document.getElementById("calculator").style.display = "block";
-            this.style.display = "none"; // QR жасырылады
-        });
-
-        // Эко калькулятор функциясы
+        // Калькулятор функциясы
         function calculate() {
             const paperWaste = parseFloat(document.getElementById('paperWaste').value);
             const plasticWaste = parseFloat(document.getElementById('plasticWaste').value);
@@ -75,14 +74,4 @@
             const dailyEnergySavings = dailyEnergyCostOld - dailyEnergyCostNew;
             const monthlyEnergySavings = dailyEnergySavings * 20;
 
-            const totalMonthlySavings = monthlyWasteSavings + monthlyEnergySavings;
-
-            document.getElementById('result').innerHTML = `
-                <p><strong>Айлық қалдықтардан пайда:</strong> ${monthlyWasteSavings.toFixed(0)} теңге</p>
-                <p><strong>Энергия үнемдеу:</strong> ${monthlyEnergySavings.toFixed(0)} теңге</p>
-                <p><strong>Жалпы айлық үнемдеу:</strong> ${totalMonthlySavings.toFixed(0)} теңге</p>
-            `;
-        }
-    </script>
-</body>
-</html>
+            const totalMonthlySavings = monthlyWasteSavings
