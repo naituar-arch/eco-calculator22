@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Эко-Калькулятор + QR</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; background: #f4f4f4; }
+        #calculator { display: none; max-width: 600px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        .input-group { margin-bottom: 15px; text-align: left; }
+        input { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; margin-top: 10px; cursor: pointer; background: #2e8b57; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #3cb371; }
+        #result { margin-top: 20px; background: #e0f2e0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>QR арқылы Эко-Калькулятор</h1>
+    <p>QR-кодты басыңыз (немесе сканерленгендей әрекет жасаңыз):</p>
+    <div id="qrcode" style="margin: 20px auto; cursor:pointer;"></div>
+
+    <div id="calculator">
+        <h2>Эко-Есептеуіш: Мектептегі Үнемдеу</h2>
+        <div class="input-group">
+            <label>Қағаз қалдықтары (кг):</label>
+            <input type="number" id="paperWaste" value="10">
+        </div>
+        <div class="input-group">
+            <label>Пластик қалдықтары (кг):</label>
+            <input type="number" id="plasticWaste" value="5">
+        </div>
+        <div class="input-group">
+            <label>Шамдар саны (дана):</label>
+            <input type="number" id="lightsCount" value="100">
+        </div>
+        <div class="input-group">
+            <label>Шамдардың жұмыс уақыты (сағат):</label>
+            <input type="number" id="lightsHours" value="6">
+        </div>
+        <button onclick="calculate()">Нәтижені есептеу</button>
+        <div id="result"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // QR код жасау (офлайн имитация үшін текст)
+        const qr = new QRCode(document.getElementById("qrcode"), {
+            text: "openCalculator",
+            width: 200,
+            height: 200
+        });
+
+        // QR-ды басқанда калькулятор ашу
+        document.getElementById("qrcode").addEventListener("click", function() {
+            document.getElementById("calculator").style.display = "block";
+            this.style.display = "none"; // QR жасырылады
+        });
+
+        // Эко калькулятор функциясы
+        function calculate() {
+            const paperWaste = parseFloat(document.getElementById('paperWaste').value);
+            const plasticWaste = parseFloat(document.getElementById('plasticWaste').value);
+            const lightsCount = parseFloat(document.getElementById('lightsCount').value);
+            const lightsHours = parseFloat(document.getElementById('lightsHours').value);
+
+            const paperPrice = 20;
+            const plasticPrice = 40;
+            const dailyWasteSavings = (paperWaste * paperPrice) + (plasticWaste * plasticPrice);
+            const monthlyWasteSavings = dailyWasteSavings * 20;
+
+            const electricityCostPerKWH = 20;
+            const oldLightPower = 0.06;
+            const ledLightPower = 0.01;
+
+            const dailyEnergyCostOld = lightsCount * oldLightPower * lightsHours * electricityCostPerKWH;
+            const dailyEnergyCostNew = lightsCount * ledLightPower * lightsHours * electricityCostPerKWH;
+            const dailyEnergySavings = dailyEnergyCostOld - dailyEnergyCostNew;
+            const monthlyEnergySavings = dailyEnergySavings * 20;
+
+            const totalMonthlySavings = monthlyWasteSavings + monthlyEnergySavings;
+
+            document.getElementById('result').innerHTML = `
+                <p><strong>Айлық қалдықтардан пайда:</strong> ${monthlyWasteSavings.toFixed(0)} теңге</p>
+                <p><strong>Энергия үнемдеу:</strong> ${monthlyEnergySavings.toFixed(0)} теңге</p>
+                <p><strong>Жалпы айлық үнемдеу:</strong> ${totalMonthlySavings.toFixed(0)} теңге</p>
+            `;
+        }
+    </script>
+</body>
+</html>
